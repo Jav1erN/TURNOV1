@@ -1,0 +1,11 @@
+C:\Users\javier\Desktop\TURNO\Turno.Domain\bin\Debug\net9.0\Turno.Domain.deps.json
+C:\Users\javier\Desktop\TURNO\Turno.Domain\bin\Debug\net9.0\Turno.Domain.dll
+C:\Users\javier\Desktop\TURNO\Turno.Domain\bin\Debug\net9.0\Turno.Domain.pdb
+C:\Users\javier\Desktop\TURNO\Turno.Domain\obj\Debug\net9.0\Turno.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\javier\Desktop\TURNO\Turno.Domain\obj\Debug\net9.0\Turno.Domain.AssemblyInfoInputs.cache
+C:\Users\javier\Desktop\TURNO\Turno.Domain\obj\Debug\net9.0\Turno.Domain.AssemblyInfo.cs
+C:\Users\javier\Desktop\TURNO\Turno.Domain\obj\Debug\net9.0\Turno.Domain.csproj.CoreCompileInputs.cache
+C:\Users\javier\Desktop\TURNO\Turno.Domain\obj\Debug\net9.0\Turno.Domain.dll
+C:\Users\javier\Desktop\TURNO\Turno.Domain\obj\Debug\net9.0\refint\Turno.Domain.dll
+C:\Users\javier\Desktop\TURNO\Turno.Domain\obj\Debug\net9.0\Turno.Domain.pdb
+C:\Users\javier\Desktop\TURNO\Turno.Domain\obj\Debug\net9.0\ref\Turno.Domain.dll
