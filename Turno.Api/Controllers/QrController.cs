@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.EntityFrameworkCore;
+using QRCoder;
 using Turno.Domain.Entities; 
 using Turno.Infrastructure.Persistence; 
 using PedidoHub = Turno.Api.Hubs.PedidoHub;
@@ -75,6 +76,32 @@ namespace Turno.Api.Controllers
             await _hubContext.Clients.Group("CocinaGroup").SendAsync("RecibirNuevoPedido", notificacionKds);
 
             return StatusCode(201, new { mensaje = $"Pedido de la Mesa {numeroMesa} enviado a cocina con éxito." });
+        }
+
+        // ==========================================
+        // 3. GENERAR CÓDIGO QR PARA UNA MESA ESPECÍFICA
+        // ==========================================
+        // GET /api/qr/mesa/1/generar
+        [HttpGet("mesa/{numeroMesa}/generar")]
+        public async Task<IActionResult> GenerarCodigoQrMesa(int numeroMesa)
+        {
+            // 1. Validar primero que la mesa exista en la base de datos de la picantería
+            var mesaExiste = await _context.Set<Mesa>().AnyAsync(m => m.Numero == numeroMesa);
+            if (!mesaExiste) return NotFound(new { mensaje = $"No se puede generar el QR. La mesa {numeroMesa} no existe." });
+
+            // 2. Definir la URL real a la que apuntará el celular del cliente (Tu Frontend en React)
+            string urlMesaFrontend = $"http://localhost:5173/mesa/{numeroMesa}";
+
+            // 3. Lógica pura para renderizar con la sintaxis de QRCoder 1.8.0
+            using (var qrGenerator = new QRCodeGenerator()) // 'r' minúscula en la versión 1.8.0
+            using (var qrCodeData = qrGenerator.CreateQrCode(urlMesaFrontend, QRCodeGenerator.ECCLevel.Q))
+            using (var qrCode = new PngByteQRCode(qrCodeData)) 
+            {
+                byte[] qrCodeBytes = qrCode.GetGraphic(20); 
+                
+                // Retorna directamente el archivo binario como imagen PNG al navegador
+                return File(qrCodeBytes, "image/png");
+            }
         }
     }
 

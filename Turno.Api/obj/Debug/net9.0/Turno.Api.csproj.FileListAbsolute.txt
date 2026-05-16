@@ -278,3 +278,9 @@ C:\Users\Valeria\Documents\GitHub\TURNOV1\Turno.Api\obj\Debug\net9.0\refint\Turn
 C:\Users\Valeria\Documents\GitHub\TURNOV1\Turno.Api\obj\Debug\net9.0\Turno.Api.pdb
 C:\Users\Valeria\Documents\GitHub\TURNOV1\Turno.Api\obj\Debug\net9.0\Turno.Api.genruntimeconfig.cache
 C:\Users\Valeria\Documents\GitHub\TURNOV1\Turno.Api\obj\Debug\net9.0\ref\Turno.Api.dll
+C:\Users\Valeria\Documents\GitHub\TURNOV1\Turno.Api\bin\Debug\net9.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\Valeria\Documents\GitHub\TURNOV1\Turno.Api\bin\Debug\net9.0\QRCoder.dll
+C:\Users\Valeria\Documents\GitHub\TURNOV1\Turno.Api\bin\Debug\net9.0\System.Drawing.Common.dll
+C:\Users\Valeria\Documents\GitHub\TURNOV1\Turno.Api\bin\Debug\net9.0\runtimes\win\lib\net6.0\Microsoft.Win32.SystemEvents.dll
+C:\Users\Valeria\Documents\GitHub\TURNOV1\Turno.Api\bin\Debug\net9.0\runtimes\unix\lib\net6.0\System.Drawing.Common.dll
+C:\Users\Valeria\Documents\GitHub\TURNOV1\Turno.Api\bin\Debug\net9.0\runtimes\win\lib\net6.0\System.Drawing.Common.dll

@@ -56,8 +56,11 @@ CREATE TABLE "Productos" (
     "Precio" DECIMAL(10,2) NOT NULL,
     "ImagenUrl" VARCHAR(200),
     "Disponible" BOOLEAN DEFAULT TRUE,
-    "FechaCreacion" TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+    "FechaCreacion" TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    "Stock" INT DEFAULT 0,                 -- <-- NUEVO: Control numérico de raciones
+    "ControlaStock" BOOLEAN DEFAULT FALSE  -- <-- NUEVO: Interruptor de restricción en cocina
 );
+
 
 -- =========================
 -- TABLA PEDIDOS
