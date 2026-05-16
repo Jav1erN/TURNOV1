@@ -3,7 +3,7 @@ import { crearProductoConImagen } from "../services/productoService";
 
 export default function CrearProducto() {
   const [nombre, setNombre] = useState("");
-  const [descripcion, setDescripcion] = useState(""); // 👈 NUEVO
+  const [descripcion, setDescripcion] = useState(""); 
   const [precio, setPrecio] = useState<number>(0);
   const [file, setFile] = useState<File | null>(null);
 

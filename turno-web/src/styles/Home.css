@@ -1,0 +1,63 @@
+.home-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.home-container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #000000 0%, #0b0b0b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+.home-content {
+  text-align: center;
+  background: var(--card-bg);
+  padding: 60px 40px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  max-width: 500px;
+  width: 100%;
+}
+.app-title {
+  font-size: 64px;
+  font-weight: bold;
+  color: var(--accent);
+  margin: 0 0 10px 0;
+  letter-spacing: 2px;
+}
+.restaurant-name {
+  font-size: 28px;
+  color: var(--text);
+  margin: 10px 0 20px 0;
+  font-weight: 600;
+}
+.tagline {
+  font-size: 16px;
+  color: #cfcfcf;
+  margin: 20px 0 30px 0;
+  line-height: 1.5;
+}
+.menu-button {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+.menu-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.8);
+}

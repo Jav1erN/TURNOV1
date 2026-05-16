@@ -1,20 +1,24 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Api\\Turno.Api.csproj": {}
+    "C:\\TURNO APP\\TURNOV1\\Turno.Api\\Turno.Api.csproj": {}
   },
   "projects": {
-    "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Api\\Turno.Api.csproj": {
+    "C:\\TURNO APP\\TURNOV1\\Turno.Api\\Turno.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Api\\Turno.Api.csproj",
+        "projectUniqueName": "C:\\TURNO APP\\TURNOV1\\Turno.Api\\Turno.Api.csproj",
         "projectName": "Turno.Api",
-        "projectPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Api\\Turno.Api.csproj",
-        "packagesPath": "C:\\Users\\javier\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Api\\obj\\",
+        "projectPath": "C:\\TURNO APP\\TURNOV1\\Turno.Api\\Turno.Api.csproj",
+        "packagesPath": "C:\\Users\\LOQ\\.nuget\\packages\\",
+        "outputPath": "C:\\TURNO APP\\TURNOV1\\Turno.Api\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\javier\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\LOQ\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
@@ -26,11 +30,11 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Application\\Turno.Application.csproj": {
-                "projectPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Application\\Turno.Application.csproj"
+              "C:\\TURNO APP\\TURNOV1\\Turno.Application\\Turno.Application.csproj": {
+                "projectPath": "C:\\TURNO APP\\TURNOV1\\Turno.Application\\Turno.Application.csproj"
               },
-              "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Infrastructure\\Turno.Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Infrastructure\\Turno.Infrastructure.csproj"
+              "C:\\TURNO APP\\TURNOV1\\Turno.Infrastructure\\Turno.Infrastructure.csproj": {
+                "projectPath": "C:\\TURNO APP\\TURNOV1\\Turno.Infrastructure\\Turno.Infrastructure.csproj"
               }
             }
           }
@@ -93,21 +97,25 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.312/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.313/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Application\\Turno.Application.csproj": {
+    "C:\\TURNO APP\\TURNOV1\\Turno.Application\\Turno.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Application\\Turno.Application.csproj",
+        "projectUniqueName": "C:\\TURNO APP\\TURNOV1\\Turno.Application\\Turno.Application.csproj",
         "projectName": "Turno.Application",
-        "projectPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Application\\Turno.Application.csproj",
-        "packagesPath": "C:\\Users\\javier\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Application\\obj\\",
+        "projectPath": "C:\\TURNO APP\\TURNOV1\\Turno.Application\\Turno.Application.csproj",
+        "packagesPath": "C:\\Users\\LOQ\\.nuget\\packages\\",
+        "outputPath": "C:\\TURNO APP\\TURNOV1\\Turno.Application\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\javier\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\LOQ\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
@@ -119,8 +127,8 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Domain\\Turno.Domain.csproj": {
-                "projectPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Domain\\Turno.Domain.csproj"
+              "C:\\TURNO APP\\TURNOV1\\Turno.Domain\\Turno.Domain.csproj": {
+                "projectPath": "C:\\TURNO APP\\TURNOV1\\Turno.Domain\\Turno.Domain.csproj"
               }
             }
           }
@@ -156,21 +164,25 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.312/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.313/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Domain\\Turno.Domain.csproj": {
+    "C:\\TURNO APP\\TURNOV1\\Turno.Domain\\Turno.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Domain\\Turno.Domain.csproj",
+        "projectUniqueName": "C:\\TURNO APP\\TURNOV1\\Turno.Domain\\Turno.Domain.csproj",
         "projectName": "Turno.Domain",
-        "projectPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Domain\\Turno.Domain.csproj",
-        "packagesPath": "C:\\Users\\javier\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Domain\\obj\\",
+        "projectPath": "C:\\TURNO APP\\TURNOV1\\Turno.Domain\\Turno.Domain.csproj",
+        "packagesPath": "C:\\Users\\LOQ\\.nuget\\packages\\",
+        "outputPath": "C:\\TURNO APP\\TURNOV1\\Turno.Domain\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\javier\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\LOQ\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
@@ -215,21 +227,25 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.312/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.313/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Infrastructure\\Turno.Infrastructure.csproj": {
+    "C:\\TURNO APP\\TURNOV1\\Turno.Infrastructure\\Turno.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Infrastructure\\Turno.Infrastructure.csproj",
+        "projectUniqueName": "C:\\TURNO APP\\TURNOV1\\Turno.Infrastructure\\Turno.Infrastructure.csproj",
         "projectName": "Turno.Infrastructure",
-        "projectPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Infrastructure\\Turno.Infrastructure.csproj",
-        "packagesPath": "C:\\Users\\javier\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Infrastructure\\obj\\",
+        "projectPath": "C:\\TURNO APP\\TURNOV1\\Turno.Infrastructure\\Turno.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\LOQ\\.nuget\\packages\\",
+        "outputPath": "C:\\TURNO APP\\TURNOV1\\Turno.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "C:\\Users\\javier\\AppData\\Roaming\\NuGet\\NuGet.Config"
+          "C:\\Users\\LOQ\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
@@ -241,11 +257,11 @@
           "net9.0": {
             "targetAlias": "net9.0",
             "projectReferences": {
-              "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Application\\Turno.Application.csproj": {
-                "projectPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Application\\Turno.Application.csproj"
+              "C:\\TURNO APP\\TURNOV1\\Turno.Application\\Turno.Application.csproj": {
+                "projectPath": "C:\\TURNO APP\\TURNOV1\\Turno.Application\\Turno.Application.csproj"
               },
-              "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Domain\\Turno.Domain.csproj": {
-                "projectPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Domain\\Turno.Domain.csproj"
+              "C:\\TURNO APP\\TURNOV1\\Turno.Domain\\Turno.Domain.csproj": {
+                "projectPath": "C:\\TURNO APP\\TURNOV1\\Turno.Domain\\Turno.Domain.csproj"
               }
             }
           }
@@ -291,7 +307,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.312/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.313/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

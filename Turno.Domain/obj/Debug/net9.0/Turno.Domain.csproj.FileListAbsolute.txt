@@ -9,3 +9,15 @@ C:\Users\javier\Desktop\TURNO\Turno.Domain\obj\Debug\net9.0\Turno.Domain.dll
 C:\Users\javier\Desktop\TURNO\Turno.Domain\obj\Debug\net9.0\refint\Turno.Domain.dll
 C:\Users\javier\Desktop\TURNO\Turno.Domain\obj\Debug\net9.0\Turno.Domain.pdb
 C:\Users\javier\Desktop\TURNO\Turno.Domain\obj\Debug\net9.0\ref\Turno.Domain.dll
+C:\TURNO APP\TURNOV1\Turno.Domain\bin\Debug\net9.0\Turno.Domain.deps.json
+C:\TURNO APP\TURNOV1\Turno.Domain\bin\Debug\net9.0\Turno.Domain.dll
+C:\TURNO APP\TURNOV1\Turno.Domain\bin\Debug\net9.0\Turno.Domain.pdb
+C:\TURNO APP\TURNOV1\Turno.Domain\obj\Debug\net9.0\Turno.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\TURNO APP\TURNOV1\Turno.Domain\obj\Debug\net9.0\Turno.Domain.AssemblyInfoInputs.cache
+C:\TURNO APP\TURNOV1\Turno.Domain\obj\Debug\net9.0\Turno.Domain.AssemblyInfo.cs
+C:\TURNO APP\TURNOV1\Turno.Domain\obj\Debug\net9.0\Turno.Domain.csproj.CoreCompileInputs.cache
+C:\TURNO APP\TURNOV1\Turno.Domain\obj\Debug\net9.0\Turno.Domain.sourcelink.json
+C:\TURNO APP\TURNOV1\Turno.Domain\obj\Debug\net9.0\Turno.Domain.dll
+C:\TURNO APP\TURNOV1\Turno.Domain\obj\Debug\net9.0\refint\Turno.Domain.dll
+C:\TURNO APP\TURNOV1\Turno.Domain\obj\Debug\net9.0\Turno.Domain.pdb
+C:\TURNO APP\TURNOV1\Turno.Domain\obj\Debug\net9.0\ref\Turno.Domain.dll
