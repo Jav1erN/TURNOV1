@@ -15,5 +15,9 @@ namespace Turno.Domain.Entities
         public bool Disponible { get; set; } = true;
 
         public DateTime FechaCreacion { get; set; } = DateTime.UtcNow;
+
+        public int Stock { get; set; } = 0;
+
+        public bool ControlaStock { get; set; } = false;
     }
 }

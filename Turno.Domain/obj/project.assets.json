@@ -8,24 +8,32 @@
     "net9.0": []
   },
   "packageFolders": {
-    "C:\\Users\\javier\\.nuget\\packages\\": {}
+    "C:\\Users\\Valeria\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Domain\\Turno.Domain.csproj",
+      "projectUniqueName": "C:\\Users\\Valeria\\Documents\\GitHub\\TURNOV1\\Turno.Domain\\Turno.Domain.csproj",
       "projectName": "Turno.Domain",
-      "projectPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Domain\\Turno.Domain.csproj",
-      "packagesPath": "C:\\Users\\javier\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\javier\\Desktop\\TURNO\\Turno.Domain\\obj\\",
+      "projectPath": "C:\\Users\\Valeria\\Documents\\GitHub\\TURNOV1\\Turno.Domain\\Turno.Domain.csproj",
+      "packagesPath": "C:\\Users\\Valeria\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\Valeria\\Documents\\GitHub\\TURNOV1\\Turno.Domain\\obj\\",
       "projectStyle": "PackageReference",
+      "fallbackFolders": [
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+      ],
       "configFilePaths": [
-        "C:\\Users\\javier\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "C:\\Users\\Valeria\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
         "net9.0"
       ],
       "sources": {
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {

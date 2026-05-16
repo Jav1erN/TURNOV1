@@ -8,6 +8,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Agregar servicios
 builder.Services.AddControllers();
 
+// 1. REGISTRO DE SIGNALR (Agregado correctamente antes de builder.Build)
+builder.Services.AddSignalR();
+
 // Swagger / OpenAPI
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -18,14 +21,16 @@ builder.Services.AddDbContext<TurnoDbContext>(options =>
 
 builder.Services.AddScoped<IProductoRepository, ProductoRepository>();
 
+// Configuración de CORS adaptada para soportar WebSockets de SignalR en tiempo real
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAll",
         policy =>
         {
-            policy.AllowAnyOrigin()
+            policy.SetIsOriginAllowed(origin => true) // Requerido por SignalR en lugar de AllowAnyOrigin
                   .AllowAnyMethod()
-                  .AllowAnyHeader();
+                  .AllowAnyHeader()
+                  .AllowCredentials(); // Permite el transporte de paquetes WebSocket en vivo
         });
 });
 
@@ -47,5 +52,8 @@ app.UseCors("AllowAll");
 app.UseAuthorization();
 
 app.MapControllers();
+
+// 2. MAPEO DEL HUB DE SIGNALR (Agregado aquí abajo en la sección de rutas)
+app.MapHub<Turno.Api.Hubs.PedidoHub>("/pedidoHub");
 
 app.Run();
