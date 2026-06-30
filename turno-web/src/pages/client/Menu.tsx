@@ -1,11 +1,11 @@
-import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
-import type { Producto } from "../types/producto";
-import "../styles/Menu.css";
+import { useState, useEffect, type FormEvent } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import type { Producto } from "../../types/producto";
+import "../../styles/Menu.css";
+import { createPedido } from "../../services/pedidoService";
+import { getProductos } from "../../services/productoService";
 
-// Datos de ejemplo - Puedes reemplazar con una llamada a tu API
 const PRODUCTOS_MOCK: Producto[] = [
-  // Platos principales
   {
     id: 1,
     nombre: "Hamburguesa Clásica",
@@ -28,17 +28,16 @@ const PRODUCTOS_MOCK: Producto[] = [
     id: 3,
     nombre: "Pasta Carbonara",
     descripcion: "Pasta fresca con salsa de huevo y tocino",
-    precio: 13.50,
+    precio: 13.5,
     imagenUrl: "https://via.placeholder.com/200?text=Pasta",
     disponible: true,
     fechaCreacion: new Date().toISOString(),
   },
-  // Bebidas
   {
     id: 4,
     nombre: "Refresco Cola",
     descripcion: "Bebida refrescante 350ml",
-    precio: 2.50,
+    precio: 2.5,
     imagenUrl: "https://via.placeholder.com/200?text=Cola",
     disponible: true,
     fechaCreacion: new Date().toISOString(),
@@ -47,7 +46,7 @@ const PRODUCTOS_MOCK: Producto[] = [
     id: 5,
     nombre: "Agua Natural",
     descripcion: "Agua mineral 500ml",
-    precio: 1.50,
+    precio: 1.5,
     imagenUrl: "https://via.placeholder.com/200?text=Agua",
     disponible: true,
     fechaCreacion: new Date().toISOString(),
@@ -61,12 +60,11 @@ const PRODUCTOS_MOCK: Producto[] = [
     disponible: true,
     fechaCreacion: new Date().toISOString(),
   },
-  // Extras
   {
     id: 7,
     nombre: "Papas Fritas",
     descripcion: "Papas crujientes con sal",
-    precio: 3.00,
+    precio: 3.0,
     imagenUrl: "https://via.placeholder.com/200?text=Papas",
     disponible: true,
     fechaCreacion: new Date().toISOString(),
@@ -75,7 +73,7 @@ const PRODUCTOS_MOCK: Producto[] = [
     id: 8,
     nombre: "Ensalada",
     descripcion: "Ensalada fresca con vinagreta",
-    precio: 4.50,
+    precio: 4.5,
     imagenUrl: "https://via.placeholder.com/200?text=Ensalada",
     disponible: true,
     fechaCreacion: new Date().toISOString(),
@@ -98,38 +96,54 @@ interface ItemPedido {
 
 export default function Menu() {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const mesaParam = searchParams.get("mesa");
+  const mesaId = mesaParam ? Number(mesaParam) : undefined;
   const [productos, setProductos] = useState<Producto[]>([]);
   const [pedido, setPedido] = useState<ItemPedido[]>([]);
   const [categoriaActiva, setCategoriaActiva] = useState<"platos" | "bebidas" | "extras">("platos");
+  const [showPaymentModal, setShowPaymentModal] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<"banca-movil" | "billetera">("banca-movil");
+  const [paymentStatus, setPaymentStatus] = useState<"idle" | "success">("idle");
+  const [paymentForm, setPaymentForm] = useState({
+    nombre: "",
+    apellido: "",
+    email: "",
+    telefono: "",
+    documento: "",
+    tarjeta: "",
+    vencimiento: "",
+    cvv: "",
+    wallet: "",
+  });
 
   useEffect(() => {
-    // Aquí puedes reemplazar con una llamada a tu API
-    // const fetchProductos = async () => {
-    //   try {
-    //     const res = await fetch('http://localhost:5080/api/productos');
-    //     const data = await res.json();
-    //     setProductos(data);
-    //   } catch (error) {
-    //     console.error('Error fetching productos:', error);
-    //   }
-    // };
-    // fetchProductos();
-    
-    setProductos(PRODUCTOS_MOCK);
+    const fetchProductos = async () => {
+      try {
+        const data = await getProductos();
+        setProductos(data);
+      } catch (e) {
+        console.warn("No se pudo obtener productos del backend, usando mock:", e);
+        setProductos(PRODUCTOS_MOCK);
+      }
+    };
+
+    fetchProductos();
   }, []);
 
-  const getProductosPorCategoria = (categoria: string) => {
-    const categoriaIndex = productos.findIndex((p) => {
-      const categoriaProducto = getCategoriaProducto(p);
-      return categoriaProducto === categoria;
-    });
+  useEffect(() => {
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === "productos_updated_at") {
+        // refetch productos
+        getProductos()
+          .then((data) => setProductos(data))
+          .catch(() => setProductos(PRODUCTOS_MOCK));
+      }
+    };
 
-    if (categoriaIndex === -1) {
-      return [];
-    }
-
-    return productos.filter((p) => getCategoriaProducto(p) === categoria);
-  };
+    window.addEventListener("storage", onStorage);
+    return () => window.removeEventListener("storage", onStorage);
+  }, []);
 
   const getCategoriaProducto = (producto: Producto): string => {
     const platosPrincipales = ["Hamburguesa", "Pechuga", "Pasta"];
@@ -145,6 +159,9 @@ export default function Menu() {
     }
     return "platos";
   };
+
+  const getProductosPorCategoria = (categoria: string) =>
+    productos.filter((p) => getCategoriaProducto(p) === categoria);
 
   const agregarAlPedido = (producto: Producto) => {
     setPedido((prev) => {
@@ -204,13 +221,61 @@ export default function Menu() {
 
   const platosPorCategoria = getProductosPorCategoria(categoriaActiva);
 
+  const handlePaymentInput = (field: keyof typeof paymentForm, value: string) => {
+    setPaymentForm((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleEnviarPedido = async (estadoDestino: "En preparación" | "En camino a cocina") => {
+    try {
+      const items = pedido.map((it) => ({ productoId: it.producto.id, cantidad: it.cantidad }));
+
+      await createPedido({ mesaId, items, total: totalPedido });
+
+      setEstadoPedido(estadoDestino);
+      setPedido([]);
+      setPaymentStatus("idle");
+      setShowPaymentModal(true);
+    } catch (e) {
+      console.error(e);
+      alert("Error al enviar pedido: " + (e as Error).message);
+    }
+  };
+
+  const handlePaymentSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    if (!paymentForm.nombre.trim() || !paymentForm.apellido.trim() || !paymentForm.email.trim() || !paymentForm.telefono.trim()) {
+      alert("Completa tus datos personales");
+      return;
+    }
+
+    if (paymentMethod === "banca-movil") {
+      if (!paymentForm.tarjeta.trim() || !paymentForm.vencimiento.trim() || !paymentForm.cvv.trim()) {
+        alert("Completa los datos de la tarjeta");
+        return;
+      }
+    } else if (!paymentForm.wallet.trim()) {
+      alert("Indica tu billetera digital");
+      return;
+    }
+
+    setPaymentStatus("success");
+  };
+
   return (
     <div className="menu-container">
       <header className="menu-header">
         <button className="back-button" onClick={() => navigate("/")}>
           ← Volver
         </button>
-        <h1>Menú TURNO</h1>
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          <h1>Menú TURNO</h1>
+          {mesaId ? (
+            <small>Mesa: {mesaId}</small>
+          ) : (
+            <small style={{ color: "#c00" }}>Mesa no especificada (usar QR)</small>
+          )}
+        </div>
       </header>
 
       <div className="menu-content">
@@ -332,18 +397,11 @@ export default function Menu() {
               </div>
 
               <div className="pedido-actions">
-                <button
-                  className="btn-confirmar"
-                  onClick={() => setEstadoPedido("En preparación")}
-                >
+                <button className="btn-confirmar" onClick={() => handleEnviarPedido("En preparación")}>
                   Confirmar Pedido
                 </button>
 
-                <button
-                  className="btn-confirmar"
-                  onClick={() => setEstadoPedido("En camino a cocina")}
-                  style={{ marginTop: 8 }}
-                >
+                <button className="btn-confirmar" onClick={() => handleEnviarPedido("En camino a cocina")} style={{ marginTop: 8 }}>
                   Enviar a cocina
                 </button>
               </div>
@@ -353,6 +411,138 @@ export default function Menu() {
           )}
         </aside>
       </div>
+
+      {showPaymentModal && (
+        <div className="payment-overlay" onClick={() => setShowPaymentModal(false)}>
+          <div className="payment-modal" onClick={(e) => e.stopPropagation()}>
+            <button className="payment-close" onClick={() => setShowPaymentModal(false)}>
+              ×
+            </button>
+
+            <div className="payment-header">
+              <h3>Metodo de pago</h3>
+              <p>Tu pedido ya fue enviado a cocina. Completa los datos para finalizar el pago.</p>
+            </div>
+
+            {paymentStatus === "success" ? (
+              <div className="payment-success">
+                <h4>Pago simulado recibido ✅</h4>
+                <p>El comprobante quedó registrado y el pedido sigue en proceso.</p>
+                <button className="btn-confirmar" onClick={() => setShowPaymentModal(false)}>
+                  Cerrar
+                </button>
+              </div>
+            ) : (
+              <form className="payment-form" onSubmit={handlePaymentSubmit}>
+                <div className="payment-section">
+                  <h4>Datos personales</h4>
+                  <div className="payment-grid">
+                    <input
+                      className="payment-input"
+                      placeholder="Nombre"
+                      value={paymentForm.nombre}
+                      onChange={(e) => handlePaymentInput("nombre", e.target.value)}
+                    />
+                    <input
+                      className="payment-input"
+                      placeholder="Apellido"
+                      value={paymentForm.apellido}
+                      onChange={(e) => handlePaymentInput("apellido", e.target.value)}
+                    />
+                    <input
+                      className="payment-input"
+                      placeholder="Correo electrónico"
+                      type="email"
+                      value={paymentForm.email}
+                      onChange={(e) => handlePaymentInput("email", e.target.value)}
+                    />
+                    <input
+                      className="payment-input"
+                      placeholder="Teléfono"
+                      value={paymentForm.telefono}
+                      onChange={(e) => handlePaymentInput("telefono", e.target.value)}
+                    />
+                    <input
+                      className="payment-input"
+                      placeholder="Documento"
+                      value={paymentForm.documento}
+                      onChange={(e) => handlePaymentInput("documento", e.target.value)}
+                    />
+                  </div>
+                </div>
+
+                <div className="payment-section">
+                  <h4>Método de pago</h4>
+                  <div className="payment-methods">
+                    <label className={`payment-option ${paymentMethod === "banca-movil" ? "active" : ""}`}>
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="banca-movil"
+                        checked={paymentMethod === "banca-movil"}
+                        onChange={() => setPaymentMethod("banca-movil")}
+                      />
+                      <span>Banca móvil</span>
+                    </label>
+                    <label className={`payment-option ${paymentMethod === "billetera" ? "active" : ""}`}>
+                      <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="billetera"
+                        checked={paymentMethod === "billetera"}
+                        onChange={() => setPaymentMethod("billetera")}
+                      />
+                      <span>Billeteras digitales</span>
+                    </label>
+                  </div>
+
+                  {paymentMethod === "banca-movil" ? (
+                    <div className="payment-grid">
+                      <input
+                        className="payment-input"
+                        placeholder="Número de tarjeta"
+                        value={paymentForm.tarjeta}
+                        onChange={(e) => handlePaymentInput("tarjeta", e.target.value)}
+                      />
+                      <input
+                        className="payment-input"
+                        placeholder="MM/AA"
+                        value={paymentForm.vencimiento}
+                        onChange={(e) => handlePaymentInput("vencimiento", e.target.value)}
+                      />
+                      <input
+                        className="payment-input"
+                        placeholder="CVV"
+                        value={paymentForm.cvv}
+                        onChange={(e) => handlePaymentInput("cvv", e.target.value)}
+                      />
+                    </div>
+                  ) : (
+                    <div className="payment-grid">
+                      <input
+                        className="payment-input"
+                        placeholder="Billetera (Yape, Plin, PayPal)"
+                        value={paymentForm.wallet}
+                        onChange={(e) => handlePaymentInput("wallet", e.target.value)}
+                      />
+                      <input
+                        className="payment-input"
+                        placeholder="Número o celular"
+                        value={paymentForm.telefono}
+                        onChange={(e) => handlePaymentInput("telefono", e.target.value)}
+                      />
+                    </div>
+                  )}
+                </div>
+
+                <button className="btn-confirmar" type="submit">
+                  Simular pago
+                </button>
+              </form>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -1,0 +1,123 @@
+.crear-producto-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: radial-gradient(circle at top, rgba(255, 106, 0, 0.12), transparent 45%), #090909;
+}
+
+.crear-producto-card {
+  width: 100%;
+  max-width: 560px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6);
+}
+
+.crear-producto-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.crear-producto-subtitle {
+  text-align: center;
+  color: #bfbfbf;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.crear-producto-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.crear-producto-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.crear-producto-label {
+  font-size: 14px;
+  color: #e0e0e0;
+  font-weight: 600;
+}
+
+.crear-producto-input,
+.crear-producto-select,
+.crear-producto-textarea,
+.crear-producto-file {
+  width: 100%;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: var(--card-bg);
+  color: var(--text);
+  padding: 12px 14px;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.crear-producto-input:focus,
+.crear-producto-select:focus,
+.crear-producto-textarea:focus,
+.crear-producto-file:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(255, 106, 0, 0.14);
+  transform: translateY(-1px);
+}
+
+.crear-producto-textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.crear-producto-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.crear-producto-btn,
+.crear-producto-btn-secondary {
+  flex: 1;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.crear-producto-btn {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+  color: white;
+  box-shadow: 0 8px 24px rgba(255, 106, 0, 0.18);
+}
+
+.crear-producto-btn-secondary {
+  background: rgba(255,255,255,0.06);
+  color: #f5f5f5;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.crear-producto-btn:hover,
+.crear-producto-btn-secondary:hover {
+  transform: translateY(-2px);
+}
+
+@media (max-width: 520px) {
+  .crear-producto-card {
+    padding: 22px;
+  }
+
+  .crear-producto-actions {
+    flex-direction: column;
+  }
+}
